@@ -178,7 +178,7 @@ export async function onRequestGet(context) {
           const email = btn.getAttribute("data-copy");
           const u = currentUsers[email];
           if (!u) return;
-          const text = "入口：https://saixie.me/login\n邮箱：" + email + "\n口令：" + u.code;
+          const text = "入口：https://saixie.me/login\\n邮箱：" + email + "\\n口令：" + u.code;
           await navigator.clipboard?.writeText(text);
           btn.textContent = "已复制";
           setTimeout(() => { btn.textContent = "复制口令"; }, 1500);
