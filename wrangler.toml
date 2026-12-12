@@ -1,0 +1,11 @@
+name = "saixie-me"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "."
+
+[[kv_namespaces]]
+binding = "PERMS_KV"
+id = "ba77a53a262e48adb7a2ca2210ad2b05"
+
+[vars]
+OWNER_EMAIL = "teenvision.xie@gmail.com"
+ALLOWED_HOSTS = "saixie.me,www.saixie.me"
