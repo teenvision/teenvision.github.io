@@ -11,9 +11,13 @@ export async function onRequestGet(context) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>访客专属空间 · saixie.me</title>
-  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261212b" />
 </head>
 <body class="bg-base text-primary min-h-dvh">
+  <canvas id="cinema-canvas" data-cinema-mode="ambient" aria-hidden="true"></canvas>
+  <div class="cinema-film-grain" aria-hidden="true"></div>
+
   <header class="nav-bar scrolled">
     <div class="container flex items-center justify-between">
       <a href="/" class="brand">SAI XIE <span class="badge ml-2">${escapeHtml(user.role.toUpperCase())}</span></a>
@@ -27,7 +31,7 @@ export async function onRequestGet(context) {
     </div>
   </header>
 
-  <main class="container py-12 space-y-10">
+  <main class="container page-layer space-y-10" style="padding-top: 6rem; padding-bottom: 4rem;">
     <section class="section-head">
       <div>
         <p class="eyebrow">AUTHORIZED GUEST SPACE</p>
@@ -91,7 +95,8 @@ export async function onRequestGet(context) {
     </div>
   </div>
 
-  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/app.js?v=20261212b" defer></script>
+  <script type="module" src="/assets/js/cinema-3d.js?v=20261212b"></script>
   <script>
     document.getElementById("logout-btn").addEventListener("click", async () => {
       await fetch("/api/auth", {

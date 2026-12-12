@@ -4,10 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>404 · saixie.me</title>
-  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261212b" />
 </head>
 <body class="bg-base text-primary min-h-dvh flex items-center justify-center p-6">
-  <main class="card p-8 max-w-md w-full space-y-4" style="text-align: center;">
+  <canvas id="cinema-canvas" data-cinema-mode="ambient" aria-hidden="true"></canvas>
+  <div class="cinema-film-grain" aria-hidden="true"></div>
+  <main class="card page-layer p-8 max-w-md w-full space-y-4" style="text-align: center;">
     <p class="eyebrow">ERROR 404</p>
     <h1 class="text-3xl font-semibold tracking-tight">信号丢失</h1>
     <p class="text-sm text-muted">你访问的页面不存在，或需要更高的访问权限才能查看。</p>
@@ -16,5 +19,6 @@
       <a href="/login" class="btn-ghost">身份验证</a>
     </div>
   </main>
+  <script type="module" src="/assets/js/cinema-3d.js?v=20261212b"></script>
 </body>
 </html>

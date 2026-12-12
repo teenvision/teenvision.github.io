@@ -5,22 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>博客与笔记 · saixie.me</title>
   <meta name="description" content="Sai Xie 的技术博客、408 专业课笔记与算法竞赛复盘。" />
-  <link rel="stylesheet" href="/assets/css/main.css" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261212b" />
 </head>
 <body>
+  <canvas id="cinema-canvas" data-cinema-mode="ambient" aria-hidden="true"></canvas>
+  <div class="cinema-film-grain" aria-hidden="true"></div>
+
   <header class="nav-bar scrolled">
-    <div class="container flex items-center justify-between">
+    <div class="container flex items-center justify-between gap-2">
       <a href="/" class="brand"><span class="brand-dot" aria-hidden="true"></span>SAI XIE</a>
       <nav class="nav-links">
-        <a href="/#about" class="nav-link">荣誉</a>
+        <a href="/#about" class="nav-link nav-hide-sm">荣誉</a>
         <a href="/blog.html" class="nav-link active">博客</a>
         <a href="/gallery.html" class="nav-link">照片墙</a>
         <a id="auth-entry" href="/login" class="btn-ghost">登录</a>
+        <button id="nav-logout-btn" class="btn-ghost hidden" type="button">退出</button>
       </nav>
     </div>
   </header>
 
-  <main class="container" style="padding-top: 6.5rem; padding-bottom: 5rem;">
+  <main class="container page-layer" style="padding-top: 6.5rem; padding-bottom: 5rem;">
     <div class="section-head">
       <div>
         <p class="eyebrow">ARCHIVE / BLOG</p>
@@ -34,7 +40,7 @@
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer page-layer">
     <div class="container flex flex-wrap items-center justify-between gap-4">
       <span>© 2026 Sai Xie</span>
       <a href="/" class="nav-link">← 返回首页</a>
@@ -81,7 +87,8 @@
     </div>
   </div>
 
-  <script src="/assets/js/site-data.js?v=20261212"></script>
-  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/site-data.js?v=20261212b"></script>
+  <script src="/assets/js/app.js?v=20261212b"></script>
+  <script type="module" src="/assets/js/cinema-3d.js?v=20261212b"></script>
 </body>
 </html>

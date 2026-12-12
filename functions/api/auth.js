@@ -95,7 +95,8 @@ export async function onRequestPost(context) {
         isSecure
       );
       await clearFailedAttempts(env, rl);
-      return new Response(JSON.stringify({ ok: true, role: "owner", redirect: "/me" }), {
+      const redirect = body.preferMe ? "/me" : "/";
+      return new Response(JSON.stringify({ ok: true, role: "owner", redirect }), {
         headers: {
           "Content-Type": "application/json; charset=utf-8",
           "Set-Cookie": cookie,
@@ -138,7 +139,7 @@ export async function onRequestPost(context) {
   try {
     const cookie = await createSessionCookie({ role: "friend", email }, env, isSecure);
     await clearFailedAttempts(env, rl);
-    const redirect = friend.permissions?.guestSpace ? "/guest" : "/";
+    const redirect = "/";
     return new Response(JSON.stringify({ ok: true, role: "friend", redirect }), {
       headers: {
         "Content-Type": "application/json; charset=utf-8",

@@ -12,10 +12,14 @@ export async function onRequestGet(context) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>/me 权限控制面板 · saixie.me</title>
-  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261212b" />
 </head>
 <body class="bg-base text-primary min-h-dvh">
-  <header class="nav-bar">
+  <canvas id="cinema-canvas" data-cinema-mode="ambient" aria-hidden="true"></canvas>
+  <div class="cinema-film-grain" aria-hidden="true"></div>
+
+  <header class="nav-bar scrolled">
     <div class="container flex items-center justify-between">
       <a href="/" class="brand">SAI XIE <span class="badge ml-2">OWNER</span></a>
       <nav class="flex items-center gap-4 text-sm">
@@ -26,7 +30,7 @@ export async function onRequestGet(context) {
     </div>
   </header>
 
-  <main class="container py-12 space-y-8">
+  <main class="container page-layer space-y-8" style="padding-top: 6rem; padding-bottom: 4rem;">
     <section class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <p class="eyebrow">PRIVATE CONTROL CENTER</p>
@@ -263,6 +267,7 @@ export async function onRequestGet(context) {
 
     loadPerms();
   </script>
+  <script type="module" src="/assets/js/cinema-3d.js?v=20261212b"></script>
 </body>
 </html>`;
 

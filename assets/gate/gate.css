@@ -1,0 +1,338 @@
+/* ============================================================================
+ * saixie.me — 3D Cinematic Private Access Gate Styles
+ * - WCAG AA >= 4.5:1 foreground contrast over smoked obsidian glass
+ * - Zero horizontal overflow on Desktop (1440), Laptop (1366), Mobile (390)
+ * ============================================================================ */
+
+:root {
+  --bg-void: #040509;
+  --glass-bg: rgba(8, 10, 16, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --glass-highlight: rgba(255, 255, 255, 0.22);
+  --text-primary: #f5f5f7;
+  --text-secondary: #dcdce4;
+  --text-muted: #b4b7c4;
+  --accent: #f59e0b;
+  --accent-bright: #fbbf24;
+  --cyan: #38bdf8;
+  --danger: #fca5a5;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(circle at 72% 42%, #15110a 0%, #060811 45%, #040509 100%);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: clip;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+.hidden { display: none !important; }
+
+#gate-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.gate-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.gate-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 70% at 65% 48%, transparent 32%, rgba(4, 5, 9, 0.72) 100%),
+    linear-gradient(180deg, rgba(4, 5, 9, 0.52) 0%, transparent 18%, transparent 82%, rgba(4, 5, 9, 0.68) 100%);
+}
+
+.cinema-hud {
+  position: fixed;
+  inset-inline: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: rgba(212, 214, 224, 0.72);
+  pointer-events: none;
+  user-select: none;
+}
+.cinema-hud-top { top: 1rem; }
+.cinema-hud-bottom { bottom: 0.9rem; }
+
+.gate-shell {
+  position: relative;
+  z-index: 5;
+  min-height: 100dvh;
+  width: min(1160px, 100% - 2rem);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-block: 3.75rem;
+}
+
+.gate-card {
+  position: relative;
+  width: min(472px, 100%);
+  padding: 2rem;
+  border-radius: 20px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(26px) saturate(135%);
+  -webkit-backdrop-filter: blur(26px) saturate(135%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 var(--glass-highlight);
+}
+
+.gate-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-bright);
+  margin-bottom: 0.85rem;
+}
+.kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.9);
+}
+
+.gate-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.65rem, 3vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  color: var(--text-primary);
+}
+
+.gate-desc {
+  margin: 0 0 1.15rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.mail-inline {
+  color: var(--accent-bright);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.btn-mail, .btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.56rem 0.95rem;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out), background 200ms var(--ease-out);
+}
+.btn-mail {
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--accent-bright);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+}
+.btn-mail:hover {
+  background: rgba(245, 158, 11, 0.24);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+  font-family: var(--font-sans);
+}
+.btn-outline:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.authed-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+.banner-link {
+  color: #7dd3fc;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gate-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin-block: 1.15rem;
+}
+
+.tab-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1.1rem;
+}
+.tab-btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 0.56rem 0.75rem;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+.tab-btn.active {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-primary);
+}
+
+.gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.input {
+  width: 100%;
+  padding: 0.68rem 0.88rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(4, 5, 10, 0.72);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+.input::placeholder { color: #8c90a0; }
+.input:focus {
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+}
+
+.check-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.check-line input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.btn-submit {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.76rem 1.2rem;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #09090b;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out), filter 200ms var(--ease-out);
+}
+.btn-submit:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.btn-submit:disabled {
+  opacity: 0.68;
+  cursor: wait;
+}
+
+.gate-error {
+  margin: 0.85rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  background: rgba(248, 113, 113, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: var(--danger);
+  font-size: 0.84rem;
+}
+
+@media (max-width: 900px) {
+  .gate-shell {
+    justify-content: center;
+    padding-block: 4rem 3.5rem;
+  }
+}
+@media (max-width: 520px) {
+  .gate-card {
+    padding: 1.35rem;
+    border-radius: 16px;
+  }
+  .cinema-hud { font-size: 0.62rem; }
+}

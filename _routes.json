@@ -1,13 +1,5 @@
 {
   "version": 1,
-  "include": [
-    "/me",
-    "/me/*",
-    "/guest",
-    "/guest/*",
-    "/login",
-    "/login/*",
-    "/api/*"
-  ],
-  "exclude": []
+  "include": ["/*"],
+  "exclude": ["/robots.txt", "/assets/gate/*"]
 }

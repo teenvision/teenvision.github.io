@@ -9,23 +9,33 @@
   <meta property="og:description" content="计算机专业大三在读 · 备战 2028 级计算机硕士 · 蓝桥杯 & 马蹄杯 6 项竞赛证书。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://saixie.me" />
-  <link rel="stylesheet" href="/assets/css/main.css" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261212b" />
 </head>
 <body>
+  <div class="cinema-progress-top" aria-hidden="true"><div id="cinema-progress" class="cinema-progress-fill"></div></div>
+  <canvas id="cinema-canvas" data-cinema-mode="world" aria-hidden="true"></canvas>
+  <div class="cinema-film-grain" aria-hidden="true"></div>
+
   <header class="nav-bar">
-    <div class="container flex items-center justify-between">
-      <a href="/" class="brand"><span class="brand-dot" aria-hidden="true"></span>SAI XIE</a>
+    <div class="container flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <a href="/" class="brand"><span class="brand-dot" aria-hidden="true"></span>SAI XIE</a>
+        <span id="cinema-chapter" class="cinema-chapter-chip">SCENE 00 · HERO</span>
+      </div>
       <nav class="nav-links" aria-label="主导航">
-        <a href="#about" class="nav-link">荣誉</a>
+        <a href="#about" class="nav-link nav-hide-sm">荣誉</a>
         <a href="/blog.html" class="nav-link">博客</a>
         <a href="/gallery.html" class="nav-link">照片墙</a>
         <a id="auth-entry" href="/login" class="btn-ghost">登录</a>
+        <button id="nav-logout-btn" class="btn-ghost hidden" type="button">退出</button>
       </nav>
     </div>
   </header>
 
-  <!-- 首屏：2.5D Z 轴夹心视差舞台（z-scene -> z-title -> z-near 立绘 -> z-ui） -->
-  <section class="hero-stage" aria-label="首屏介绍">
+  <!-- 首屏：2.5D Z 轴夹心视差舞台（3D Three.js + z-scene -> z-title -> z-near 立绘 -> z-ui） -->
+  <section class="hero-stage page-layer" aria-label="首屏介绍">
     <div class="z-scene" aria-hidden="true"></div>
     <div class="z-title" aria-hidden="true">SAI XIE</div>
 
@@ -75,7 +85,7 @@
     </div>
   </section>
 
-  <main>
+  <main class="page-layer">
     <!-- 01 / 关于我 & 6 项竞赛荣誉 -->
     <section id="about" class="page-section">
       <div class="container">
@@ -88,7 +98,7 @@
         </div>
 
         <div class="grid-bento reveal">
-          <div class="card card-spotlight p-6 space-y-4">
+          <div class="card card-spotlight card-tilt p-6 space-y-4">
             <div class="flex items-center justify-between">
               <h3 class="text-lg font-semibold">关于我</h3>
               <span class="text-xs font-mono text-muted">CS · CLASS OF 2028</span>
@@ -99,7 +109,7 @@
             <div id="skills-box" class="space-y-3"></div>
           </div>
 
-          <div class="card p-6 space-y-4">
+          <div class="card card-tilt p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 class="text-lg font-semibold">竞赛获奖证书（6）</h3>
@@ -150,9 +160,9 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer page-layer">
     <div class="container flex flex-wrap items-center justify-between gap-4">
-      <span>© 2026 Sai Xie · Built on Cloudflare Pages + Functions + KV</span>
+      <span>© 2026 Sai Xie · 3D WebGL Cinema · Cloudflare Pages + KV</span>
       <div class="flex items-center gap-4">
         <a href="https://github.com/teenvision" target="_blank" rel="noreferrer" class="nav-link">GitHub</a>
         <a href="mailto:hi@saixie.me" class="nav-link">hi@saixie.me</a>
@@ -201,7 +211,8 @@
     </div>
   </div>
 
-  <script src="/assets/js/site-data.js?v=20261212"></script>
-  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/site-data.js?v=20261212b"></script>
+  <script src="/assets/js/app.js?v=20261212b"></script>
+  <script type="module" src="/assets/js/cinema-3d.js?v=20261212b"></script>
 </body>
 </html>

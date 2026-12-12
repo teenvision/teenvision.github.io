@@ -195,7 +195,7 @@
     renderHonors();
   }
 
-  // 6. Spotlight Border Tracking (Desktop fine pointer only)
+  // 6. Spotlight Border Tracking & Subtle 3D Card Tilt (Desktop fine pointer only)
   function bindSpotlights(root = document) {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     root.querySelectorAll(".card-spotlight").forEach((card) => {
@@ -206,6 +206,26 @@
         card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
         card.style.setProperty("--my", `${e.clientY - rect.top}px`);
       }, { passive: true });
+    });
+  }
+
+  function bindCardTilt(root = document) {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    root.querySelectorAll(".card-tilt").forEach((card) => {
+      if (card.dataset.tiltBound) return;
+      card.dataset.tiltBound = "1";
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.setProperty("--rx", `${(-py * 4.2).toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${(px * 4.2).toFixed(2)}deg`);
+      }, { passive: true });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      });
     });
   }
 
@@ -415,7 +435,7 @@
     if (!isFullPage) list = list.slice(0, 3);
 
     grid.innerHTML = list.map((p) => `
-      <article class="card card-spotlight card-interactive p-6" data-slug="${esc(p.slug)}" tabindex="0" role="button">
+      <article class="card card-spotlight card-tilt card-interactive p-6" data-slug="${esc(p.slug)}" tabindex="0" role="button">
         <div class="flex items-center justify-between text-xs text-muted mb-3">
           <span class="font-mono">${esc(p.tag)} · ${esc(p.date)}${p.readTime ? " · " + esc(p.readTime) : ""}</span>
           ${p.visibility === "private" ? '<span class="badge">私密已解锁</span>' : ""}
@@ -433,6 +453,7 @@
       });
     });
     bindSpotlights(grid);
+    bindCardTilt(grid);
   }
 
   function renderGallery() {
@@ -482,6 +503,7 @@
         allAlbums = content.albums || allAlbums;
 
         const authEntry = document.getElementById("auth-entry");
+        const navLogoutBtn = document.getElementById("nav-logout-btn");
         const roleHint = document.getElementById("role-hint");
         if (authEntry) {
           if (me.role === "owner") {
@@ -490,6 +512,20 @@
           } else if (me.role === "friend") {
             authEntry.textContent = me.permissions?.guestSpace ? "访客空间" : "切换账号";
             authEntry.href = me.permissions?.guestSpace ? "/guest" : "/login?switch=1";
+          }
+        }
+        if (navLogoutBtn && me.authenticated) {
+          navLogoutBtn.classList.remove("hidden");
+          if (!navLogoutBtn.dataset.bound) {
+            navLogoutBtn.dataset.bound = "1";
+            navLogoutBtn.addEventListener("click", async () => {
+              await fetch("/api/auth", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: "logout" }),
+              });
+              window.location.href = "/";
+            });
           }
         }
         if (roleHint) {
@@ -528,6 +564,7 @@
   initCountdown();
   initProfileAndHonors();
   bindSpotlights();
+  bindCardTilt();
   initReveals();
   hydrate();
 })();
