@@ -85,10 +85,10 @@ window.SAIXIE_DATA = {
 
   // 4 种全身动漫立绘姿态（运行 scripts/slice_avatar_sheet.mjs 自动切出对应 WebP）
   avatarPoses: [
-    { id: "laptop", label: "夹电脑", src: "/assets/img/avatar-laptop.webp?v=20261212" },
-    { id: "stand", label: "自然站立", src: "/assets/img/avatar-stand.webp?v=20261212" },
-    { id: "wave", label: "打招呼", src: "/assets/img/avatar-wave.webp?v=20261212" },
-    { id: "thumbs", label: "点赞", src: "/assets/img/avatar-thumbs.webp?v=20261212" },
+    { id: "laptop", label: "夹电脑", src: "/assets/img/avatar-laptop.webp?v=20261212b" },
+    { id: "stand", label: "自然站立", src: "/assets/img/avatar-stand.webp?v=20261212b" },
+    { id: "wave", label: "打招呼", src: "/assets/img/avatar-wave.webp?v=20261212b" },
+    { id: "thumbs", label: "点赞", src: "/assets/img/avatar-thumbs.webp?v=20261212b" },
   ],
 
   // 本地静态离线预览兜底数据（上线部署到 Cloudflare Pages 后会自动由 /api/content 覆盖）
