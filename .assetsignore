@@ -1,0 +1,19 @@
+# Prevent sensitive files, build sources, and local tooling from being deployed as static assets
+.dev.vars
+.env
+.env.*
+.git/
+.gitignore
+.claude/
+.agents/
+.impeccable/
+qa-captures/
+scripts/
+src/
+private/
+node_modules/
+package.json
+package-lock.json
+wrangler.toml
+wrangler.toml.example
+README_STAGE2.md

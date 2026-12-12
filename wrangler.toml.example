@@ -1,0 +1,18 @@
+# Reference template ONLY.
+# IMPORTANT: Do NOT commit a wrangler.toml with [vars] or [[kv_namespaces]] if you manage
+# PERMS_KV and environment variables in the Cloudflare Pages Dashboard, or Cloudflare will
+# ignore your Dashboard bindings!
+
+name = "saixie-me"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "."
+
+# [[kv_namespaces]]
+# binding = "PERMS_KV"
+# id = "YOUR_PRODUCTION_KV_NAMESPACE_ID"
+
+# [vars]
+# OWNER_EMAIL = "teenvision.xie@gmail.com"
+# ALLOWED_HOSTS = "saixie.me,www.saixie.me"
+# TEAM_DOMAIN = "https://<your-team>.cloudflareaccess.com"
+# POLICY_AUD = "<aud-1>,<aud-2>"

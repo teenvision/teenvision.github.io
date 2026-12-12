@@ -1,0 +1,12 @@
+# Local secrets, raw media, tooling, and verification artifacts
+.dev.vars
+.env
+.env.*
+avatar-sheet.*
+raw-photos/
+node_modules/
+qa-captures/
+storageState.json
+.claude/
+.agents/
+.impeccable/
